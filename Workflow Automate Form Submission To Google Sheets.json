@@ -1,0 +1,265 @@
+{
+  "name": "Form Submission Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fea98d47-dba9-41b9-a48e-7c417eebe4b4",
+      "name": "When chat message received",
+      "webhookId": "7367f9b3-0c97-4fe0-827d-e323f8f41079"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "768f03a7-cd1f-4efa-9af5-381fe7ef0294",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "744d21ee-9f9d-4c6a-b7b4-2b952a09b49a",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "17c42c35-1e90-4249-967b-07b0eeed18bf",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "iRnkqE5ciCLhUnuk",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        672,
+        112
+      ],
+      "id": "ef26504b-2743-4585-a009-beeacf18e9d5",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1x19cJd7GHZJj8dOUf1aPRfCmWyrIm48P5fcGrA7DSXk",
+          "mode": "list",
+          "cachedResultName": "1st_n8n_woorkbook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x19cJd7GHZJj8dOUf1aPRfCmWyrIm48P5fcGrA7DSXk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "n8nSheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x19cJd7GHZJj8dOUf1aPRfCmWyrIm48P5fcGrA7DSXk/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        192
+      ],
+      "id": "797a9e3b-0577-4451-bd21-c5b9c4cec798",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "v9wgsrB6p9uNkyBw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1x19cJd7GHZJj8dOUf1aPRfCmWyrIm48P5fcGrA7DSXk",
+          "mode": "list",
+          "cachedResultName": "1st_n8n_woorkbook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x19cJd7GHZJj8dOUf1aPRfCmWyrIm48P5fcGrA7DSXk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1752747772,
+          "mode": "list",
+          "cachedResultName": "AiAgent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x19cJd7GHZJj8dOUf1aPRfCmWyrIm48P5fcGrA7DSXk/edit#gid=1752747772"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Items Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Items_Name__using_to_match_', ``, 'string') }}",
+            "Stock": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Stock', ``, 'string') }}",
+            "Unit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Unit', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Items Name"
+          ],
+          "schema": [
+            {
+              "id": "Items Name",
+              "displayName": "Items Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Stock",
+              "displayName": "Stock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        576,
+        192
+      ],
+      "id": "ff31c7de-c8a2-449c-8846-3cd455aaff23",
+      "name": "Append or update row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "v9wgsrB6p9uNkyBw",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ff1f02de-e775-4b08-ad5f-f6cd51f60553",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "27df8537ec1dfe74b62946b374c4911dda67046915825c6edddab00c2743a25c"
+  },
+  "id": "7bKhMOCPUH9zKN71",
+  "tags": []
+}
